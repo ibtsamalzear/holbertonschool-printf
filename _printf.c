@@ -39,13 +39,15 @@ static int print_string(va_list args)
  * @args: va_list containing the number
  * @base: number base
  * @is_signed: indicates if the number is signed
+ * @uppercase: indicates uppercase hexadecimal letters
  *
  * Return: number of characters printed
  */
-static int print_number(va_list args, unsigned int base, int is_signed)
+static int print_number(va_list args, unsigned int base,
+			int is_signed, int uppercase)
 {
 	int n, length, start, end, temp;
-	unsigned int number;
+	unsigned int number, digit;
 	char buffer[33];
 
 	length = 0;
@@ -67,7 +69,13 @@ static int print_number(va_list args, unsigned int base, int is_signed)
 		number = va_arg(args, unsigned int);
 
 	do {
-		buffer[length++] = (number % base) + '0';
+		digit = number % base;
+		if (digit < 10)
+			buffer[length++] = digit + '0';
+		else if (uppercase)
+			buffer[length++] = digit - 10 + 'A';
+		else
+			buffer[length++] = digit - 10 + 'a';
 		number /= base;
 	} while (number > 0);
 
@@ -106,12 +114,32 @@ static int print_format(const char *format, va_list args, int *i)
 	if (format[*i + 1] == 'd' || format[*i + 1] == 'i')
 	{
 		(*i)++;
-		return (print_number(args, 10, 1));
+		return (print_number(args, 10, 1, 0));
 	}
 	if (format[*i + 1] == 'b')
 	{
 		(*i)++;
-		return (print_number(args, 2, 0));
+		return (print_number(args, 2, 0, 0));
+	}
+	if (format[*i + 1] == 'u')
+	{
+		(*i)++;
+		return (print_number(args, 10, 0, 0));
+	}
+	if (format[*i + 1] == 'o')
+	{
+		(*i)++;
+		return (print_number(args, 8, 0, 0));
+	}
+	if (format[*i + 1] == 'x')
+	{
+		(*i)++;
+		return (print_number(args, 16, 0, 0));
+	}
+	if (format[*i + 1] == 'X')
+	{
+		(*i)++;
+		return (print_number(args, 16, 0, 1));
 	}
 	if (format[*i + 1] == '%')
 	{
