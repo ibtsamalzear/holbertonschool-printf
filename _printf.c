@@ -1,4 +1,3 @@
-
 #include "main.h"
 
 /**
@@ -36,6 +35,48 @@ static int print_string(va_list args)
 }
 
 /**
+ * print_number - prints an integer
+ * @args: va_list containing the integer
+ *
+ * Return: number of characters printed
+ */
+static int print_number(va_list args)
+{
+	int n, length, start, end, temp;
+	unsigned int number;
+	char buffer[12];
+
+	n = va_arg(args, int);
+	length = 0;
+	start = 0;
+	if (n < 0)
+	{
+		buffer[length++] = '-';
+		start = 1;
+		number = (unsigned int)(-(n + 1));
+		number++;
+	}
+	else
+		number = (unsigned int)n;
+
+	do {
+		buffer[length++] = (number % 10) + '0';
+		number /= 10;
+	} while (number > 0);
+
+	end = length - 1;
+	while (start < end)
+	{
+		temp = buffer[start];
+		buffer[start] = buffer[end];
+		buffer[end] = temp;
+		start++;
+		end--;
+	}
+	return (write(1, buffer, length));
+}
+
+/**
  * print_format - handles format specifiers
  * @format: format string
  * @args: arguments list
@@ -54,6 +95,11 @@ static int print_format(const char *format, va_list args, int *i)
 	{
 		(*i)++;
 		return (print_string(args));
+	}
+	if (format[*i + 1] == 'd' || format[*i + 1] == 'i')
+	{
+		(*i)++;
+		return (print_number(args));
 	}
 	if (format[*i + 1] == '%')
 	{
@@ -99,4 +145,3 @@ int _printf(const char *format, ...)
 	va_end(args);
 	return (count);
 }
-
