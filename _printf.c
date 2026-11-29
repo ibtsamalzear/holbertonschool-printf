@@ -35,33 +35,40 @@ static int print_string(va_list args)
 }
 
 /**
- * print_number - prints an integer
- * @args: va_list containing the integer
+ * print_number - prints a number in the given base
+ * @args: va_list containing the number
+ * @base: number base
+ * @is_signed: indicates if the number is signed
  *
  * Return: number of characters printed
  */
-static int print_number(va_list args)
+static int print_number(va_list args, unsigned int base, int is_signed)
 {
 	int n, length, start, end, temp;
 	unsigned int number;
-	char buffer[12];
+	char buffer[33];
 
-	n = va_arg(args, int);
 	length = 0;
 	start = 0;
-	if (n < 0)
+	if (is_signed)
 	{
-		buffer[length++] = '-';
-		start = 1;
-		number = (unsigned int)(-(n + 1));
-		number++;
+		n = va_arg(args, int);
+		if (n < 0)
+		{
+			buffer[length++] = '-';
+			start = 1;
+			number = (unsigned int)(-(n + 1));
+			number++;
+		}
+		else
+			number = (unsigned int)n;
 	}
 	else
-		number = (unsigned int)n;
+		number = va_arg(args, unsigned int);
 
 	do {
-		buffer[length++] = (number % 10) + '0';
-		number /= 10;
+		buffer[length++] = (number % base) + '0';
+		number /= base;
 	} while (number > 0);
 
 	end = length - 1;
@@ -99,7 +106,12 @@ static int print_format(const char *format, va_list args, int *i)
 	if (format[*i + 1] == 'd' || format[*i + 1] == 'i')
 	{
 		(*i)++;
-		return (print_number(args));
+		return (print_number(args, 10, 1));
+	}
+	if (format[*i + 1] == 'b')
+	{
+		(*i)++;
+		return (print_number(args, 2, 0));
 	}
 	if (format[*i + 1] == '%')
 	{
