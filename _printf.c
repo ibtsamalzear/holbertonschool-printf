@@ -1,3 +1,4 @@
+
 #include "main.h"
 
 /**
@@ -79,6 +80,11 @@ int _printf(const char *format, ...)
 	count = 0;
 	for (i = 0; format[i] != '\0'; i++)
 	{
+		if (format[i] == '%' && format[i + 1] == '\0')
+		{
+			va_end(args);
+			return (-1);
+		}
 		if (format[i] == '%')
 			written = print_format(format, args, &i);
 		else
@@ -93,3 +99,4 @@ int _printf(const char *format, ...)
 	va_end(args);
 	return (count);
 }
+
