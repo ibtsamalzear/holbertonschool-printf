@@ -1,4 +1,5 @@
-# Critical Evaluation of AI Code Review
+
+# Critical Evaluation of Technical Code Review
 
 ## 1. Introduction
 
@@ -12,7 +13,7 @@ The purpose of this evaluation is to distinguish confirmed findings from potenti
 
 ## 2. Evaluation of Code Structure
 
-**AI observation:** The implementation has a clear separation of responsibilities.
+**Technical observation:** The implementation has a clear separation of responsibilities.
 
 **My evaluation: Correct and useful.**
 
@@ -24,7 +25,7 @@ However, the dispatcher uses sequential `if` statements rather than function poi
 
 ## 3. Evaluation of Format String Parsing
 
-**AI observation:** The parser uses conditional checks to identify supported conversion specifiers.
+**Technical observation:** The parser uses conditional checks to identify supported conversion specifiers.
 
 **My evaluation: Correct and directly related to my focus area.**
 
@@ -46,7 +47,7 @@ This demonstrates how format parsing is connected to argument processing.
 
 ## 4. Evaluation of Unsupported Specifiers
 
-**AI observation:** The implementation has a fallback for unsupported conversion specifiers.
+**Technical observation:** The implementation has a fallback for unsupported conversion specifiers.
 
 **My evaluation: Correct, but its behavior requires precise explanation.**
 
@@ -60,7 +61,7 @@ It should not automatically be classified as a defect without checking the expec
 
 ## 5. Evaluation of Variadic Arguments
 
-**AI observation:** Passing `va_list` between multiple functions requires careful consideration.
+**Technical observation:** Passing `va_list` between multiple functions requires careful consideration.
 
 **My evaluation: Requires further technical verification.**
 
@@ -74,7 +75,7 @@ Testing with the target compiler and reviewing the applicable C standard rules a
 
 ## 6. Evaluation of write Handling
 
-**AI observation:** The implementation checks negative `write` results but does not retry after a positive short write.
+**Technical observation:** The implementation checks negative `write` results but does not retry after a positive short write.
 
 **My evaluation: Correct technical concern.**
 
@@ -88,7 +89,7 @@ It is a valid improvement area, although its practical impact depends on the out
 
 ## 7. Evaluation of Efficiency
 
-**AI observation:** Ordinary characters are written individually.
+**Technical observation:** Ordinary characters are written individually.
 
 **My evaluation: Correct observation, but not necessarily a functional defect.**
 
@@ -100,7 +101,7 @@ However, this is an efficiency consideration rather than proof that the output i
 
 ## 8. Evaluation of Missing Formatting Features
 
-**AI observation:** The implementation does not support field width, precision, or formatting flags.
+**Technical observation:** The implementation does not support field width, precision, or formatting flags.
 
 **My evaluation: Limitation, not automatically a defect.**
 
@@ -112,7 +113,7 @@ A custom implementation should be evaluated against its specified scope rather t
 
 ## 9. Documentation Evaluation
 
-**AI observation:** The README does not list all supported conversion specifiers.
+**Technical observation:** The README does not list all supported conversion specifiers.
 
 **My evaluation: Confirmed documentation issue.**
 
@@ -124,11 +125,11 @@ The README was subsequently updated to document the supported conversions and li
 
 ## 10. Final Assessment
 
-The AI observations were useful because they highlighted several areas requiring technical attention.
+The technical points reviewed were useful because they highlighted several areas requiring technical attention.
 
 My evaluation identified the following:
 
-| Observation | Classification |
+| Technical point | Classification |
 |---|---|
 | Separation of function responsibilities | Correct |
 | Conditional format parsing | Correct |
@@ -141,6 +142,6 @@ My evaluation identified the following:
 
 The most important lesson from this review is that a code review should distinguish actual defects from possible risks and intentional design limitations.
 
-I learned that understanding the execution flow and checking the source code are necessary before accepting AI-generated feedback.
+I learned that understanding the execution flow and checking the source code are necessary before accepting technical feedback.
 
 AI can support technical investigation, but the developer remains responsible for verifying the findings and making the final decisions.
