@@ -25,11 +25,15 @@ As part of the AI-Assisted Code Reviewer project, this implementation was review
 
 The review examines how the format string is processed, how conversion specifiers are identified, and how arguments are handled.
 
-**Read the full technical article:**
+### Review Documentation
 
-[Reviewing a Custom printf Implementation with AI](docs/AI_REVIEW_ARTICLE.md)
+1. **Technical Article:** [Read the article](docs/AI_REVIEW_ARTICLE.md)
+2. **AI Prompt and Technical Review:** [Read the review](docs/AI_PROMPT_AND_REVIEW.md)
+3. **Critical Evaluation:** [Read the evaluation](docs/CRITICAL_EVALUATION.md)
 
-**LinkedIn article:** [Read on LinkedIn](https://www.linkedin.com/posts/ibtsam-al-zuayer-44406319b_im-happy-to-share-my-reflections-on-using-ugcPost-7540562705036783616-TMVl/)
+The original AI response was not saved. Therefore, the technical review was prepared again and is clearly identified as a reconstructed analysis, not the original response.
+
+**LinkedIn Article:** [Read on LinkedIn](https://www.linkedin.com/posts/ibtsam-al-zuayer-44406319b_im-happy-to-share-my-reflections-on-ugcPost-7540562705036783616-TMVl/)
 
 ## Compilation
 
@@ -40,4 +44,3 @@ gcc -Wall -Werror -Wextra -pedantic -std=gnu89 -Wno-format *.c
 ```
 
 The test `main.c` file is not included in this repository.
-
